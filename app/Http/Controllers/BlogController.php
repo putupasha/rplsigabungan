@@ -38,4 +38,28 @@ class BlogController extends Controller
 
         return view('about', compact('data_programmer'));
     }
+
+    /**
+     * Menampilkan hasil pencarian franchise
+     */
+    public function search(Request $request)
+    {
+        $query = $request->input('q');
+
+        // Mengambil semua data franchise
+        $allFranchises = Post::getAllFranchiseData();
+
+        // Filter franchise berdasarkan kata kunci - DIPERBAIKI
+        $results = collect($allFranchises)->filter(function ($franchise) use ($query) {
+            // Cari di title dan description (sesuai dengan key di Model Post)
+            return stripos($franchise['title'], $query) !== false ||
+                   stripos($franchise['description'], $query) !== false;
+        })->values();
+
+        return view('search', [
+            'query' => $query,
+            'results' => $results,
+            'resultsCount' => $results->count()
+        ]);
+    }
 }
