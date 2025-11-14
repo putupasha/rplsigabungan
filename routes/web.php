@@ -1,33 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BlogController; // Tetap dipertahankan
 
-// Route::get('/', [BlogController::class, 'home']);
-Route::get('/home', [BlogController::class, 'home']);
-Route::get('/about', [BlogController::class, 'about']);
-Route::get('/post/{id}', [BlogController::class, 'show']);
+// Rute Home: Memanggil method 'home' di BlogController
+Route::get('/', [BlogController::class, 'home'])->name('home');
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-
-// // ini adalah rute menuju halamandua
-// Route::get('/kedua', function () {
-//     return view('halamandua');
-// });
-// // halaman dua berakhir disini
-
-// Route::get('/fitur', function () {
-//     return view('fitur', ['nama' => 'selamat datang wisel']);
-// });
-
-// Route::get('/product/{id}', function ($id) {
-//     $product = [
-//         'id' => $id,
-//         'barang' => 'ticket',
-//         'harga' => 100000
-//     ];
-//     return view('product', ['product' => $product]);
-// });
+// Rute About: Memanggil method 'about' di BlogController
+Route::get('/about', [BlogController::class, 'about'])->name('about');

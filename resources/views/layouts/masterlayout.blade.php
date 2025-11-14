@@ -1,67 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'websiteku')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</head>
+    {{-- Mengambil Nama Programmer dari Navbar atau menggunakan default --}}
+    <title>Putu Gunadhi Pasha_M. Alvin Al Barri- @yield('title', 'Project Laravel')</title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {{-- CSS Kustom (jika diperlukan) --}}
+    <style>
+        /* Mengatur agar ikon sosial media tidak berwarna biru default Bootstrap */
+        .social-icons a {
+            color: #495057;
+            margin-right: 10px;
+            /* Tambahkan sedikit transisi jika ingin efek hover */
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #343a40; /* Warna lebih gelap saat hover */
+        }
+    </style>
+    @stack('styles')
+</head>
 <body>
 
-    <!-- navbar  -->
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="\">Home</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+    {{-- Navbar (Header Hitam) --}}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid container">
+            {{-- Brand Sesuai Gambar --}}
+            <a class="navbar-brand" href="{{ route('home') }}">Putu Gunadhi Pasha_M. Alvin Al Barri</a>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
+                <ul class="navbar-nav ms-auto">
+                    {{-- Menu Home --}}
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="\kedua">Tentang Kami</a>
+                        <a class="nav-link @if(Route::is('home')) active @endif" href="{{ route('home') }}">Home</a>
                     </li>
+                    {{-- Menu About --}}
                     <li class="nav-item">
-                        <a class="nav-link" href="/fitur">Features</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Pricing</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                        <a class="nav-link @if(Route::is('about')) active @endif" href="{{ route('about') }}">About</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
-    <!-- akhir navbar  -->
 
-    <main style="margin-left: 20px, margin-right: 20px">
+    {{-- Content Section --}}
+    {{-- Semua View yang menggunakan @extends('layouts.masterlayout') akan mengisi bagian ini --}}
+    <div class="container my-5">
         @yield('content')
-    </main>
-
-
-    <!-- awal footer  -->
-    <div class="container">
-        <footer class="py-3 my-4">
-            <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Home</a></li>
-                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Features</a></li>
-                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Pricing</a></li>
-                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">FAQs</a></li>
-                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">About</a></li>
-            </ul>
-            <p class="text-center text-body-secondary">© 2025 Company, Inc</p>
-        </footer>
     </div>
-    <!-- akhir footer  -->
-</body>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    @stack('scripts')
+</body>
 </html>

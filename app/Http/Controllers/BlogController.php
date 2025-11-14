@@ -1,41 +1,41 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\models\Post;
+
+use Illuminate\Http\Request;
+use App\Models\Post; // Import Model Post
 
 class BlogController extends Controller
 {
-    // seperti komponen tp bukan komponen halaman posts yg plural
-
-    // halaman home isinya posts banyak
+    /**
+     * Menampilkan halaman Home (Welcome) dengan data Franchise dari Model Post.
+     */
     public function home()
     {
+        // Mengambil data dari Model Post
+        $franchise_data = Post::getAllFranchiseData();
 
-        $posts =  Post::data();
-        $totalposts = Post::count();
-        return view('home', compact('posts', 'totalposts'));
+        // Data tambahan
+        $nama_programmer = "Nama Programmer 1 dan Nim";
+        $group_name = "Group";
+        $total_franchise = count($franchise_data);
+
+        return view('home', [
+            'nama_programmer' => $nama_programmer,
+            'group_name' => $group_name,
+            'franchise_data' => $franchise_data,
+            'total_franchise' => $total_franchise
+        ]);
     }
 
-    // single kalo diklik satu2
-    public function show($id)
-    {
-        $post = Post::caridata($id);
-
-        if (!$post) {
-            abort(404);
-        }
-
-        return view('post', compact('post'));
-    }
-
-    //halaman tentang
+    /**
+     * Menampilkan halaman About Us dengan data Programmer dari Model Post.
+     */
     public function about()
     {
-        $info = [
-            'name' => 'deva',
-            'bio' => 'penulis.'
-        ];
+        // Mengambil data dari Model Post
+        $data_programmer = Post::getProgrammerData();
 
-        return view('about', compact('info'));
+        return view('about', compact('data_programmer'));
     }
 }
